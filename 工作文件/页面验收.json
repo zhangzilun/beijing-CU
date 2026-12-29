@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-29",
+  "page": "法规知识库/民办教育法规知识库.html",
+  "result": "PASS",
+  "initial": {
+    "file_count_display": 100,
+    "clause_count_display": 331,
+    "current_file_cards": 100,
+    "current_clause_cards_after_switch": 331,
+    "effective_count_display": 93,
+    "topic_count_display": 105
+  },
+  "search_test": {
+    "query": "学前教育法",
+    "file_results": 1,
+    "expected_file": "中华人民共和国学前教育法",
+    "clause_results_after_switch": 4,
+    "clause_results_after_clear": 331
+  },
+  "drawer_test": {
+    "clause": "C-01",
+    "sections_visible": ["原文摘录", "白话解读", "适用要点", "档案信息", "溯源"],
+    "close_button_works": true
+  },
+  "console_errors": [],
+  "note": "通过本地页面DOM和实际点击测试；未点击外部原文链接，避免离开验收页面。"
+}

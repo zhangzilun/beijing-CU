@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "law_count": 100,
+  "clause_count": 331,
+  "csv_count": 100,
+  "new_laws_H014_H100": 87,
+  "new_clauses_H014_H100": 261,
+  "all_new_laws_have_3_clauses": true,
+  "source_txt_files_for_H001_H100": 100,
+  "status_counts": {
+    "现行有效": 93,
+    "待核实": 5,
+    "历史专项文件（效力待核）": 1,
+    "年度文件（2025招生周期）": 1
+  },
+  "level_counts": {
+    "法律": 10,
+    "行政法规": 12,
+    "部门规章": 35,
+    "政策文件（国务院规范性文件）": 2,
+    "部门规范性文件": 34,
+    "政策文件（部门文件）": 3,
+    "政策文件（中央文件）": 4
+  },
+  "source_domains": {
+    "www.npc.gov.cn": 1,
+    "www.gov.cn": 6,
+    "flk.npc.gov.cn": 2,
+    "www.moe.gov.cn": 84,
+    "edu.sh.gov.cn": 1,
+    "www.mca.gov.cn": 1,
+    "hudong.moe.gov.cn": 2,
+    "kjs.mof.gov.cn": 1,
+    "jsj.moe.gov.cn": 2
+  },
+  "known_local_reprint_exception": "H-011使用地方转载PDF；其余新增按国家官方原文保存",
+  "errors": [],
+  "warnings": []
+}
