@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>民办教育法规 · 搜索思路图</title>
+<style>
+  :root{
+    --border:#e5e7eb; --ink:#1f2937; --muted:#6b7280; --src:#4b5563;
+    --ok-bg:#dcfce7; --ok-fg:#15803d; --nt-bg:#f3f4f6; --nt-fg:#6b7280;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 16px 36px; background:#f8fafc; color:var(--ink);
+    font-family:-apple-system,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:13px; line-height:1.55;
+  }
+  .page{max-width:880px; margin:0 auto}
+  .top{display:flex; justify-content:space-between; align-items:baseline; gap:12px}
+  .top h1{font-size:18px; font-weight:700; margin:0; color:#111827}
+  .top .ver{font-size:11.5px; color:var(--muted); white-space:nowrap}
+  .legend{font-size:11.5px; color:var(--muted); margin:4px 0 12px}
+  .legend i{display:inline-block; width:9px; height:9px; border-radius:2px; margin:0 4px 0 10px; vertical-align:0}
+  .card{border:1px solid var(--border); border-radius:12px; padding:12px 14px; background:#fff; margin-top:8px}
+  .dashed{border-style:dashed; background:#fafafa}
+  .hd{display:flex; justify-content:space-between; align-items:center; gap:10px}
+  .t1{font-size:13.5px; font-weight:600}
+  .t2{font-size:11px; color:var(--muted)}
+  .sub{font-size:11px; color:var(--muted); margin-top:2px}
+  .sec-h{font-size:12px; font-weight:700; color:#111827; letter-spacing:.2px; padding-bottom:6px; border-bottom:1px dashed var(--border)}
+  .badge{font-size:10.5px; padding:1px 8px; border-radius:999px; font-weight:600; white-space:nowrap}
+  .badge.ok{background:var(--ok-bg); color:var(--ok-fg)}
+  .badge.nt{background:var(--nt-bg); color:var(--nt-fg)}
+  .indent{margin-left:14px; border-left:1px solid var(--border); padding-left:12px; margin-top:8px}
+  .grid{display:grid; grid-template-columns:154px 204px 1fr; column-gap:10px}
+  .h3{font-size:10.5px; color:var(--muted); border-bottom:1px solid var(--border); padding:0 0 3px; margin-top:6px}
+  .lv{display:flex; align-items:flex-start; gap:6px; padding:8px 0 2px; font-weight:600; font-size:12.5px; white-space:nowrap}
+  .dot{width:8px; height:8px; border-radius:2.5px; margin-top:6px; flex:none; background:#6b7280}
+  .src{font-size:10.8px; color:var(--src); padding:8px 0 2px; line-height:1.45; white-space:pre-line}
+  .chips{display:flex; flex-wrap:wrap; gap:4px; padding:6px 0 2px}
+  .chip{font-size:10.5px; padding:1px 7px; border-radius:6px; border:1px solid #d1d5db; background:#f9fafb; color:#374151; line-height:1.7}
+  .none{font-size:10.5px; padding:1px 8px; border-radius:6px; border:1px dashed var(--border); background:#f9fafb; color:#9ca3af; line-height:1.7}
+  /* layer colors */
+  .c-law{--c:#2563eb;--cb:#93c5fd;--cbg:#eff6ff;--cfg:#1e40af}
+  .c-admin{--c:#0d9488;--cb:#5eead4;--cbg:#f0fdfa;--cfg:#115e59}
+  .c-rule{--c:#7c3aed;--cb:#c4b5fd;--cbg:#f5f3ff;--cfg:#5b21b6}
+  .c-policy{--c:#d97706;--cb:#fcd34d;--cbg:#fffbeb;--cfg:#92400e}
+  .c-coral{--c:#e11d48;--cb:#fda4af;--cbg:#fff1f2;--cfg:#9f1239}
+  .c-gray{--c:#6b7280;--cb:#d1d5db;--cbg:#f9fafb;--cfg:#374151}
+  .c-law .dot,.c-admin .dot,.c-rule .dot,.c-policy .dot,.c-coral .dot,.c-gray .dot{background:var(--c)}
+  .c-law .chip,.c-admin .chip,.c-rule .chip,.c-policy .chip,.c-coral .chip,.c-gray .chip{
+    border-color:var(--cb); background:var(--cbg); color:var(--cfg);
+  }
+  /* matrix */
+  .mx{width:100%; border-collapse:collapse; margin-top:8px; table-layout:fixed}
+  .mx th{font-size:10.5px; color:var(--muted); font-weight:400; text-align:left; padding:2px 6px 5px; border-bottom:1px solid var(--border); white-space:nowrap}
+  .mx th:first-child{width:132px}
+  .mx td{padding:6px 6px; border-bottom:1px solid var(--border); vertical-align:top}
+  .mx tr:last-child td{border-bottom:none}
+  .mx .th-t{font-size:12px; font-weight:600; padding-top:8px}
+  .mx .th-s{font-size:10px; color:var(--muted); font-weight:400; display:block}
+  .mx .chips{padding:0; gap:3px}
+  .mx .chip{font-size:10px; padding:0 6px; white-space:normal; text-align:left}
+  .mx .none{padding:0 7px}
+  .note{font-size:11px; color:var(--muted); margin-top:10px}
+  @media (max-width:700px){
+    .page{overflow-x:auto}
+    .grid{grid-template-columns:124px 170px 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <h1>民办教育法规 · 搜索思路图</h1>
+    <div class="ver">2026-12-29 · v1.3</div>
+  </div>
+  <div class="legend">
+    两块：A 纵轴 = 效力层级（四层，每层先列来源网站再列找到什么）；B 横轴 = 主题文件族（主题 × 四层）。绿色 = 已找到官方原文并入库；灰色虚线 = 未搜 / 待查
+    <i style="background:#2563eb"></i>法律
+    <i style="background:#0d9488"></i>行政法规
+    <i style="background:#7c3aed"></i>部门规章
+    <i style="background:#d97706"></i>规范性文件
+    <i style="background:#e11d48"></i>红头文件
+  </div>
+
+  <!-- A 纵轴 -->
+  <div class="card">
+    <div class="sec-h" style="margin-bottom:10px">A · 纵轴：效力层级（法律 → 行政法规 → 部门规章 → 规范性文件）—— 每层用哪些网站 / 资源、找到什么</div>
+
+    <div class="card" style="margin-top:0">
+      <div class="hd" style="justify-content:flex-start">
+        <span style="font-size:15px;font-weight:700">民办</span>
+        <span class="badge ok">已入库 13 文件卡 · 70 条款卡</span>
+      </div>
+
+      <div class="indent">
+        <div class="t1" style="margin-top:2px">国内</div>
+
+        <!-- 国家级 -->
+        <div class="card">
+          <div class="hd">
+            <div class="t1">国家级</div>
+            <span class="badge ok">已找到 13 条 · 4/4 完成</span>
+          </div>
+          <div class="sub">权威库 flk + 教育部/国务院官网；产出全为全国性文件，不含省；四层命名与官方专题汇编口径一致</div>
+          <div class="grid">
+            <div class="h3">层级</div><div class="h3">使用的网站 / 资源</div><div class="h3">找到什么</div>
+
+            <div class="lv c-law"><span class="dot"></span>法律</div>
+            <div class="src c-law">全国人大 · 国家法律法规数据库
+flk.npc.gov.cn</div>
+            <div class="chips c-law">
+              <span class="chip">民办教育促进法（2018 修正）· 主席令24号</span>
+              <span class="none">待查 · 教育法 / 高教法 / 职教法（通用法）</span>
+            </div>
+
+            <div class="lv c-admin"><span class="dot"></span>行政法规</div>
+            <div class="src c-admin">国务院 · 国家法律法规数据库
+flk.npc.gov.cn</div>
+            <div class="chips c-admin">
+              <span class="chip">实施条例 · 国令741号</span>
+              <span class="chip">民办非企业单位登记条例 · 国令251号</span>
+              <span class="chip">中外合作办学条例 · 国令372号</span>
+            </div>
+
+            <div class="lv c-rule"><span class="dot"></span>部门规章</div>
+            <div class="src c-rule">教育部官网 规章栏目 · 国家规章库
+gov.cn/gjgzk</div>
+            <div class="chips c-rule">
+              <span class="chip">教育部令25号 · 民办高校办学管理规定</span>
+              <span class="chip">教育部令26号 · 独立学院设置管理办法</span>
+              <span class="chip">教育部令20号 · 中外合作办学条例实施办法</span>
+            </div>
+
+            <div class="lv c-policy"><span class="dot"></span>规范性文件</div>
+            <div class="src c-policy">国务院政策文件库 · 教育部官网
+gov.cn · moe.gov.cn</div>
+            <div class="chips c-policy">
+              <span class="chip">国发〔2016〕81号</span>
+              <span class="chip">教发〔2016〕19号 分类登记</span>
+              <span class="chip">教发〔2016〕20号 营利性监管</span>
+              <span class="chip">教发〔2021〕9号 公参民</span>
+              <span class="chip">教财〔2020〕5号 收费</span>
+              <span class="chip">教发厅函〔2021〕48号 决策机构备案</span>
+              <span class="none">待查 · 教育部 3 份中外合作办学通知（线索）</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 省级 -->
+        <div class="card">
+          <div class="hd">
+            <div class="t1">省级</div>
+            <span class="badge nt">未开始 · 0/35</span>
+          </div>
+          <div class="sub">省级只有三层（没有“法律”“部门规章”）：地方性法规 → 省政府规章 → 省厅规范性文件；来源为省人大 / 省政府权威库 + 31 省教育厅官网（P01–P31 每省一行）</div>
+          <div class="grid">
+            <div class="h3">层级</div><div class="h3">使用的网站 / 资源</div><div class="h3">找到什么</div>
+
+            <div class="lv c-law"><span class="dot"></span>地方性法规</div>
+            <div class="src c-law">省人大 · flk 国家法律法规数据库
+（地方性法规栏目）</div>
+            <div class="chips"><span class="none">未搜</span></div>
+
+            <div class="lv c-rule"><span class="dot"></span>省政府规章</div>
+            <div class="src c-rule">省政府 · 国家规章库
+gov.cn/gjgzk（地方政府规章）</div>
+            <div class="chips"><span class="none">未搜</span></div>
+
+            <div class="lv c-coral"><span class="dot"></span>省厅红头文件 <span class="badge nt">最重要</span></div>
+            <div class="src c-coral">31 省教育厅官网（P01–P31）
+省财政 / 发改 / 物价官网</div>
+            <div class="chips"><span class="none">未搜</span></div>
+
+            <div class="lv c-gray"><span class="dot"></span>学校政策（参考）</div>
+            <div class="src c-gray">省内高校官网
+章程 / 招生章程 / 收费公示</div>
+            <div class="chips"><span class="none">未搜</span></div>
+          </div>
+        </div>
+
+        <!-- 市级 -->
+        <div class="card">
+          <div class="hd">
+            <div class="t1">市级</div>
+            <span class="badge nt">未开始 · 按需</span>
+          </div>
+          <div class="grid">
+            <div class="h3">层级</div><div class="h3">使用的网站 / 资源</div><div class="h3">找到什么</div>
+            <div class="lv c-gray"><span class="dot"></span>市教育局文件</div>
+            <div class="src c-gray">市教育局官网（N09，按需）</div>
+            <div class="chips"><span class="none">未搜</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 国外 -->
+      <div class="indent">
+        <div class="t1">国外 <span class="badge nt">冻结 · 本轮不做</span></div>
+        <div class="grid">
+          <div class="h3">层级</div><div class="h3">使用的网站 / 资源</div><div class="h3">找到什么</div>
+          <div class="lv c-gray"><span class="dot"></span>国家政策 / 法规</div>
+          <div class="src c-gray">各国教育主管部门官网</div>
+          <div class="chips"><span class="none">未搜</span></div>
+
+          <div class="lv c-gray"><span class="dot"></span>国外学校政策</div>
+          <div class="src c-gray">国外高校官网</div>
+          <div class="chips"><span class="none">未搜</span></div>
+        </div>
+      </div>
+
+      <!-- 参考层 -->
+      <div class="card dashed" style="margin-top:10px">
+        <div class="t1">参考层 <span class="badge nt">不作合规依据 · 冻结</span></div>
+        <div class="src">中国民办教育协会 canedu.org.cn · 学术：知网 / 万方 / 维普 / 国家哲社文献中心</div>
+        <div class="chips"><span class="none">未搜</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- B 横轴 -->
+  <div class="card">
+    <div class="sec-h">B · 横轴：主题文件族（主题 × 四层）—— 同一主题从法律穿到规范性文件</div>
+    <div class="sub">纵穿：每个主题按四层各走一次（文件族三问：上位法 / 配套办法 / 配套规范性文件）；同一个文件可属于多个主题；“待查”= 还没按主题穿过，不是“没有”</div>
+    <table class="mx">
+      <thead>
+        <tr>
+          <th>主题（M1–M7）</th>
+          <th>法律</th>
+          <th>行政法规</th>
+          <th>部门规章</th>
+          <th>规范性文件</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="th-t">M1 总类<span class="th-s">民办教育基础制度</span></td>
+          <td><div class="chips c-law"><span class="chip">H-001 民促法</span></div></td>
+          <td><div class="chips c-admin"><span class="chip">H-002 实施条例</span><span class="chip">H-003 民非登记条例</span></div></td>
+          <td><div class="chips c-rule"><span class="chip">H-004 令25号</span><span class="chip">H-005 令26号</span></div></td>
+          <td><div class="chips c-policy"><span class="chip">H-006 国发81号</span></div></td>
+        </tr>
+        <tr>
+          <td class="th-t">M2 中外合作办学<span class="th-s">条例 + 实施办法 + 通知</span></td>
+          <td><div class="chips"><span class="none">待查 · 教育法 / 高教法 / 职教法</span></div></td>
+          <td><div class="chips c-admin"><span class="chip">H-012 条例</span></div></td>
+          <td><div class="chips c-rule"><span class="chip">H-013 实施办法（令20号）</span></div></td>
+          <td><div class="chips"><span class="none">待查 · 教育部 3 份通知</span></div></td>
+        </tr>
+        <tr>
+          <td class="th-t">M3 准入与分类登记<span class="th-s">设立 / 营利性 / 非营利性</span></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips c-admin"><span class="chip">H-002 实施条例</span></div></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips c-policy"><span class="chip">H-007 分类登记细则</span><span class="chip">H-008 营利性监管细则</span></div></td>
+        </tr>
+        <tr>
+          <td class="th-t">M4 收费与财务<span class="th-s">收费 / 经费 / 审计</span></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips c-policy"><span class="chip">H-010 教财〔2020〕5号</span></div></td>
+        </tr>
+        <tr>
+          <td class="th-t">M5 招生与教学<span class="th-s">招生 / 专业 / 学籍</span></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+        </tr>
+        <tr>
+          <td class="th-t">M6 党建与监管<span class="th-s">党建 / 年检 / 督导 / 备案</span></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips c-policy"><span class="chip">H-011 决策机构备案办法</span></div></td>
+        </tr>
+        <tr>
+          <td class="th-t">M7 独立学院与公参民<span class="th-s">转设 / 公参民治理</span></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips"><span class="none">待查</span></div></td>
+          <td><div class="chips c-rule"><span class="chip">H-005 独立学院设置管理办法</span></div></td>
+          <td><div class="chips c-policy"><span class="chip">H-009 教发〔2021〕9号</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">已入库：13 文件卡 + 70 条款卡，状态全为「现行有效」；省级 31 行 + 市级 1 行全部「未搜」，未获明确指令不进入。主题纵轴的穿法、文件族三问见 `02_搜索策略与检索清单.md` §11，覆盖对账（每层分母）见 §12。</div>
+
+</div>
+</body>
+</html>

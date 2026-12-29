@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="1600" data-canvas-height="2200" style="width:1600px;height:2200px;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>民办教育法规知识库｜国家层面检索策略图</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316324f'/%3E%3Cpath d='M16 17h32v30H16zM23 24h18M23 31h18M23 38h12' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f3f6f7; --panel:#ffffff; --ink:#16324f; --text:#293f50;
+    --muted:#5f7280; --line:#ccd9df; --soft:#e8eff2;
+    --law:#2563eb; --admin:#0f766e; --rule:#6d28d9; --policy:#b45309;
+    --navy:#16324f; --pale-blue:#eaf1ff; --pale-teal:#e7f5f2;
+    --pale-violet:#f2edfb; --pale-amber:#fff4df; --danger:#9f3a38;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper)}
+  body{color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-size:17px;line-height:1.5}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+  .canvas{position:relative;padding:36px 48px 30px;display:flex;flex-direction:column;gap:16px;overflow:hidden;
+    background-color:var(--paper);
+    background-image:linear-gradient(rgba(22,50,79,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(22,50,79,.035) 1px,transparent 1px);
+    background-size:32px 32px}
+  .canvas:before{content:"";position:absolute;left:0;top:0;width:14px;height:100%;background:var(--navy)}
+  .header{height:168px;flex:none;display:grid;grid-template-columns:1fr 340px;gap:30px;align-items:start;padding:4px 4px 0}
+  .kicker{font-size:16px;font-weight:700;letter-spacing:2px;color:var(--admin);margin-bottom:8px}
+  h1{font-size:44px;line-height:1.18;letter-spacing:-1px;margin:0 0 12px;color:var(--ink);font-weight:800}
+  .subtitle{font-size:20px;color:var(--muted);margin:0}
+  .baseline{background:var(--navy);color:#fff;padding:18px 22px;height:142px;border-radius:4px;position:relative}
+  .baseline .blabel{font-size:15px;opacity:.75;letter-spacing:1px}
+  .baseline .bnums{display:flex;align-items:baseline;gap:8px;margin:2px 0 4px}
+  .baseline strong{font-size:38px;line-height:1.1;font-weight:750}
+  .baseline .bnums span:not(.bsep){font-size:14px;white-space:nowrap}
+  .baseline .bsep{font-size:22px;opacity:.45}
+  .baseline p{font-size:15px;line-height:1.45;margin:0;opacity:.86;white-space:nowrap}
+  .scope{height:166px;flex:none;background:var(--panel);border:1px solid var(--line);display:grid;grid-template-columns:215px 1fr 1fr 1fr;box-shadow:5px 5px 0 rgba(22,50,79,.06)}
+  .scope .scope-title{background:var(--navy);color:#fff;padding:24px 22px}
+  .scope .scope-title span{display:block;font-size:15px;opacity:.7;letter-spacing:1px;margin-bottom:8px}
+  .scope .scope-title strong{font-size:27px;line-height:1.3}
+  .scope-item{padding:20px 22px;border-left:1px solid var(--line)}
+  .scope-item h3{font-size:18px;margin:0 0 8px;color:var(--ink)}
+  .scope-item p{font-size:16px;line-height:1.55;margin:0;color:var(--muted)}
+  .scope-item.emph{background:#eef5f6}
+  .section{flex:none;background:var(--panel);border:1px solid var(--line);padding:22px 24px;position:relative}
+  .section.a{height:590px}
+  .section.b{height:478px}
+  .section.c{height:572px}
+  .section-head{height:62px;display:flex;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .section-no{font-size:14px;font-weight:800;color:#fff;background:var(--navy);padding:5px 9px;letter-spacing:1px;margin-top:3px}
+  .section-head h2{font-size:27px;line-height:1.25;margin:0 0 4px;color:var(--ink)}
+  .section-head p{font-size:16px;margin:0;color:var(--muted)}
+  .source-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:394px}
+  .source-card{border:1px solid var(--line);border-top:6px solid var(--accent);padding:15px 17px;background:#fff;display:flex;flex-direction:column}
+  .source-card.law{--accent:var(--law);--pale:var(--pale-blue)}
+  .source-card.admin{--accent:var(--admin);--pale:var(--pale-teal)}
+  .source-card.rule{--accent:var(--rule);--pale:var(--pale-violet)}
+  .source-card.policy{--accent:var(--policy);--pale:var(--pale-amber)}
+  .source-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .source-title h3{font-size:23px;margin:0;color:var(--ink)}
+  .source-title span{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:1px}
+  .source-block{margin-bottom:10px}
+  .source-block .lab{font-size:14px;font-weight:800;color:var(--accent);letter-spacing:1px;margin-bottom:3px}
+  .source-block p{font-size:16px;line-height:1.47;margin:0}
+  .source-card .example{background:var(--pale);padding:9px 11px;margin-top:auto}
+  .source-card .example p{font-size:15px;line-height:1.45}
+  .equation{height:58px;margin-top:14px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:22px}
+  .equation strong{font-size:25px;letter-spacing:1px}
+  .equation span{font-size:16px;opacity:.78}
+  .cross-grid{display:grid;grid-template-columns:1fr 1.12fr 1.25fr;gap:14px;height:300px}
+  .cross-card{border:1px solid var(--line);padding:16px 18px;background:#fbfcfc}
+  .cross-card h3{font-size:21px;color:var(--ink);margin:0 0 10px;display:flex;align-items:center;gap:9px}
+  .num{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-size:15px;flex:none}
+  .cross-card p{font-size:16px;margin:0 0 9px;line-height:1.48}
+  .flow-mini{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:10px 0 13px}
+  .flow-mini b{font-size:15px;padding:5px 8px;background:var(--pale-blue);color:#1d4f9a;font-weight:700}
+  .flow-mini i{font-style:normal;color:#7b8e9a}
+  .tagbox{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+  .tag{font-size:14px;line-height:1.35;padding:5px 8px;border:1px solid var(--line);background:#fff;color:#405766}
+  .chain{font-size:16px;font-weight:700;color:var(--admin);background:var(--pale-teal);padding:9px 10px;margin:7px 0 10px;line-height:1.5}
+  .rule-note{height:42px;margin-top:12px;display:flex;align-items:center;justify-content:center;background:#fff7e8;border:1px solid #ead3a9;color:#7b4a10;font-size:17px}
+  .steps{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;height:145px;margin-bottom:18px}
+  .step{border:1px solid var(--line);padding:12px 11px;position:relative;background:#fff}
+  .step:not(:last-child):after{content:"";position:absolute;right:-9px;top:61px;width:8px;height:8px;border-top:2px solid #78909c;border-right:2px solid #78909c;transform:rotate(45deg);z-index:2;background:#fff}
+  .step .sno{font-size:14px;font-weight:800;color:var(--admin);letter-spacing:1px}
+  .step h3{font-size:18px;line-height:1.25;margin:5px 0 6px;color:var(--ink)}
+  .step p{font-size:14px;line-height:1.45;margin:0;color:var(--muted)}
+  .accept-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;height:275px}
+  .accept,.status{border:1px solid var(--line);padding:16px 19px}
+  .accept h3,.status h3{font-size:20px;color:var(--ink);margin:0 0 10px}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+  .check{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+  .check svg{width:20px;height:20px;margin-top:3px}
+  .check strong{display:block;font-size:16px;color:var(--ink);margin-bottom:2px}
+  .check p{font-size:14px;line-height:1.4;color:var(--muted);margin:0}
+  .status{background:#f6f8f9}
+  .status-row{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .status-row:last-child{border-bottom:0}
+  .status-row b{font-size:15px;color:var(--ink)}
+  .status-row span{font-size:15px;line-height:1.42;color:var(--muted)}
+  .footer{height:76px;flex:none;background:var(--navy);color:#fff;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:0 24px}
+  .footer strong{font-size:18px;font-weight:650}
+  .footer span{font-size:14px;opacity:.72;text-align:right}
+  @media print{
+    html,body{width:1600px;height:2200px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    @page{size:1600px 2200px;margin:0}
+  }
+</style>
+</head>
+<body style="width:1600px;height:2200px;">
+<main class="canvas" data-canvas-root style="width:1600px;height:2200px;">
+
+  <header class="header">
+    <div>
+      <div class="kicker">民办教育法规知识库 · 初稿 v2.0</div>
+      <h1>国家层面检索策略图</h1>
+      <p class="subtitle">全学段合并收集，暂不细分；官方目录定分母，三条线交叉补漏，七步闭环验收</p>
+    </div>
+    <aside class="baseline">
+      <div class="blabel">继承基线，不代表已收全</div>
+      <div class="bnums"><strong>13</strong><span>份文件卡</span><span class="bsep">/</span><strong>70</strong><span>张条款卡</span></div>
+      <p>仅制定口径与策略；不新增入库</p>
+    </aside>
+  </header>
+
+  <section class="scope" aria-label="收集边界">
+    <div class="scope-title"><span>SCOPE</span><strong>先定边界<br>再开始检索</strong></div>
+    <div class="scope-item emph">
+      <h3>收什么</h3>
+      <p>国家层面与民办教育相关的全部公开内容；通用教育法、跨部门文件、中央政策与操作依据均进入候选。</p>
+    </div>
+    <div class="scope-item">
+      <h3>覆盖哪些学段</h3>
+      <p>幼儿园、小学、初中、高中、中职、技工、高职、本科、独立学院、中外合作等合并检索，不拆子库。</p>
+    </div>
+    <div class="scope-item">
+      <h3>不进入哪里</h3>
+      <p>只做国家层面；不进入省、市、县和学校内部制度，<strong>尤其不进入县级</strong>。地方转载只作国家原件线索。</p>
+    </div>
+  </section>
+
+  <section class="section a">
+    <div class="section-head">
+      <span class="section-no">A</span>
+      <div><h2>四层官方目录：先拿分母，再逐条判定</h2><p>每层都回答“目录在哪里、怎样逐条过、最容易漏什么”；关键词只补漏，不能代替目录</p></div>
+    </div>
+    <div class="source-grid">
+      <article class="source-card law">
+        <div class="source-title"><h3>法律</h3><span>N01</span></div>
+        <div class="source-block"><div class="lab">官方分母</div><p><a href="https://flk.npc.gov.cn/" target="_blank">国家法律法规数据库</a><br>全国人大官网</p></div>
+        <div class="source-block"><div class="lab">找全动作</div><p>标题与正文并行；逐条阅读教育类通用法；沿民促法、实施条例的引用链倒推上位法。</p></div>
+        <div class="source-block example"><div class="lab">重点防漏</div><p>教育法、高等教育法、职业教育法、义务教育法等标题不含“民办”的通用法。</p></div>
+      </article>
+
+      <article class="source-card admin">
+        <div class="source-title"><h3>行政法规</h3><span>N02</span></div>
+        <div class="source-block"><div class="lab">官方分母</div><p><a href="https://flk.npc.gov.cn/" target="_blank">国家法律法规数据库</a><br><a href="https://www.gov.cn/zhengce/" target="_blank">中国政府网政策栏目</a></p></div>
+        <div class="source-block"><div class="lab">找全动作</div><p>核对现行与修订记录；从法律反查实施条例；检查登记管理、中外合作办学等关联法规。</p></div>
+        <div class="source-block example"><div class="lab">重点防漏</div><p>标题不含“民办”的登记条例、合作办学条例，以及同一事项的其他行政法规。</p></div>
+      </article>
+
+      <article class="source-card rule">
+        <div class="source-title"><h3>部门规章</h3><span>N03</span></div>
+        <div class="source-block"><div class="lab">官方分母</div><p><a href="https://www.gov.cn/gjgzk/" target="_blank">国家规章库</a><br><a href="https://www.moe.gov.cn/jyb_xxgk/xxgk/zhengce/guizhang/" target="_blank">教育部规章栏目</a>及相关部委</p></div>
+        <div class="source-block"><div class="lab">找全动作</div><p>抓完整目录再逐条判定；从已收法律、行政法规反查实施办法、细则；横查其他部委规章。</p></div>
+        <div class="source-block example"><div class="lab">重点防漏</div><p>标题不含“民办”的配套办法，以及教育部以外的相关部门规章。</p></div>
+      </article>
+
+      <article class="source-card policy">
+        <div class="source-title"><h3>规范性及政策文件</h3><span>N04</span></div>
+        <div class="source-block"><div class="lab">官方分母</div><p><a href="https://www.gov.cn/zhengce/" target="_blank">国务院政策文件</a><br><a href="https://www.moe.gov.cn/was5/web/search?channelid=267907" target="_blank">教育部规范性文件目录</a>及部委官网</p></div>
+        <div class="source-block"><div class="lab">找全动作</div><p>按部门、文号前缀、栏目和清理目录枚举；部文、厅函、联合发文分别留痕。</p></div>
+        <div class="source-block example"><div class="lab">重点防漏</div><p>教发厅函、工商企注字、国教督办、中央文件及跨部门联合发文。</p></div>
+      </article>
+    </div>
+    <div class="equation"><strong>目录总数 = 纳入 + 排除 + 待核</strong><span>排除项也写理由；等式不成立，不写“已搜全”</span></div>
+  </section>
+
+  <section class="section b">
+    <div class="section-head">
+      <span class="section-no">B</span>
+      <div><h2>三条线交叉：把“目录之外”的关联文件补回来</h2><p>层级纵穿解决配套缺环，主体横扩解决跨部门漏项，引用与业务线解决标题不明显的问题</p></div>
+    </div>
+    <div class="cross-grid">
+      <article class="cross-card">
+        <h3><span class="num">1</span>效力层级线</h3>
+        <div class="flow-mini"><b>法律</b><i>→</i><b>行政法规</b><i>→</i><b>部门规章</b><i>→</i><b>文件</b></div>
+        <p><strong>每份候选都问三次：</strong></p>
+        <div class="tagbox"><span class="tag">上位法是什么</span><span class="tag">配套办法是什么</span><span class="tag">配套政策是什么</span></div>
+        <p>同一名称或同一事项沿四层纵穿，不因第一层已有命中就停止。</p>
+      </article>
+
+      <article class="cross-card">
+        <h3><span class="num">2</span>发文主体线</h3>
+        <p>从“只查教育部”扩到国家层面的发文主体与联合发文：</p>
+        <div class="tagbox">
+          <span class="tag">全国人大／国务院</span><span class="tag">教育部及办公厅</span><span class="tag">财政／发改</span>
+          <span class="tag">民政／人社</span><span class="tag">市监／税务</span><span class="tag">中央编办</span>
+          <span class="tag">自然资源／住建</span><span class="tag">教育督导</span><span class="tag">司法与监督机关</span>
+        </div>
+        <p>每个主体检查：政策目录、规范性文件目录、公报、清理目录、联合发文。</p>
+      </article>
+
+      <article class="cross-card">
+        <h3><span class="num">3</span>引用与业务线</h3>
+        <div class="chain">上位法 → 实施条例 → 办法／细则 → 监管、年检、收费、招生等配套文件</div>
+        <p><strong>学段词合并补漏，不用于拆库：</strong></p>
+        <div class="tagbox"><span class="tag">学前／幼儿园</span><span class="tag">小学／中学</span><span class="tag">中职／技工</span><span class="tag">高职／本科</span><span class="tag">中外合作</span></div>
+        <p><strong>主题词只作补漏：</strong>设立登记、治理党建、收费财税、招生教学、教师学生、资产用地、安全督导、年检评估、变更终止。</p>
+      </article>
+    </div>
+    <div class="rule-note">不以标题含“民办”为纳入标准，不以“教育部＋关键词”为全部范围，不以另一个 AI 的清单为官方分母</div>
+  </section>
+
+  <section class="section c">
+    <div class="section-head">
+      <span class="section-no">C</span>
+      <div><h2>七步闭环：每轮都有台账、差集和停点</h2><p>检索登记、原文保存、字段补全和用户批准入库是不同步骤；发现线索不等于完成覆盖</p></div>
+    </div>
+    <div class="steps">
+      <article class="step"><span class="sno">01</span><h3>登记目录</h3><p>栏目、URL、日期、页数、目录总数</p></article>
+      <article class="step"><span class="sno">02</span><h3>逐条判定</h3><p>纳入／排除／待核，逐条写理由</p></article>
+      <article class="step"><span class="sno">03</span><h3>三问补链</h3><p>上位法、配套办法、配套文件</p></article>
+      <article class="step"><span class="sno">04</span><h3>横扩部门</h3><p>文号前缀、相关部委、联合发文</p></article>
+      <article class="step"><span class="sno">05</span><h3>核对效力</h3><p>现行、修订、废止与官方引用</p></article>
+      <article class="step"><span class="sno">06</span><h3>原文去重</h3><p>标题＋文号＋机关＋版本</p></article>
+      <article class="step"><span class="sno">07</span><h3>对账交付</h3><p>目录等式、差集、待核清单</p></article>
+    </div>
+    <div class="accept-grid">
+      <div class="accept">
+        <h3>验收时看什么</h3>
+        <div class="checks">
+          <div class="check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e7f5f2"/><path d="m7 12 3 3 7-7" fill="none" stroke="#0f766e" stroke-width="2"/></svg><div><strong>覆盖可解释</strong><p>每条目录记录都有去向</p></div></div>
+          <div class="check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e7f5f2"/><path d="m7 12 3 3 7-7" fill="none" stroke="#0f766e" stroke-width="2"/></svg><div><strong>来源可追溯</strong><p>正式条目回到国家官方原文</p></div></div>
+          <div class="check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e7f5f2"/><path d="m7 12 3 3 7-7" fill="none" stroke="#0f766e" stroke-width="2"/></svg><div><strong>版本可区分</strong><p>公布、施行、修订、废止不混写</p></div></div>
+          <div class="check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e7f5f2"/><path d="m7 12 3 3 7-7" fill="none" stroke="#0f766e" stroke-width="2"/></svg><div><strong>交叉有差集</strong><p>第二来源与主清单实际比对</p></div></div>
+          <div class="check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e7f5f2"/><path d="m7 12 3 3 7-7" fill="none" stroke="#0f766e" stroke-width="2"/></svg><div><strong>过程可复现</strong><p>目录、词、URL、时间、结果留痕</p></div></div>
+          <div class="check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e7f5f2"/><path d="m7 12 3 3 7-7" fill="none" stroke="#0f766e" stroke-width="2"/></svg><div><strong>入库另放行</strong><p>登记完成不自动写入成品库</p></div></div>
+        </div>
+      </div>
+      <aside class="status">
+        <h3>当前状态与禁写结论</h3>
+        <div class="status-row"><b>已有</b><span>13份文件卡、70张条款卡、13篇原文，全部保留</span></div>
+        <div class="status-row"><b>待执行</b><span>官方目录抓取、逐条判定、跨部门补漏、效力核对</span></div>
+        <div class="status-row"><b>禁写</b><span>“13条已收全”“四层已覆盖”“双源已完成”</span></div>
+        <div class="status-row"><b>本轮范围</b><span>仅国家层面；不进入省、市、县，尤其不进入县级</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>核心判断：检索跑过 ≠ 覆盖完成；发现文件 ≠ 可以直接入库；双源标签 ≠ 实际交叉核验</strong>
+    <span>策略依据：00_项目口径与检索策略.md<br>图版本：2026-12-29 · v2.0</span>
+  </footer>
+</main>
+</body>
+</html>
